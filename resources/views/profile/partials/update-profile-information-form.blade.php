@@ -1,0 +1,8 @@
+<section><header><h2 class="text-lg font-medium text-gray-900">Мои данные</h2><p class="mt-1 text-sm text-gray-600">Изменение имени, контактного телефона и адреса электронной почты.</p></header>
+<form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6">@csrf @method('patch')
+<div><x-input-label for="name" value="Имя" /><x-text-input id="name" name="name" type="text" class="mt-1 block w-full" :value="old('name', $user->name)" required /><x-input-error class="mt-2" :messages="$errors->get('name')" /></div>
+<div><x-input-label for="surname" value="Фамилия" /><x-text-input id="surname" name="surname" type="text" class="mt-1 block w-full" :value="old('surname', $user->surname)" required /><x-input-error class="mt-2" :messages="$errors->get('surname')" /></div>
+<div><x-input-label for="phone" value="Телефон" /><x-text-input id="phone" name="phone" type="text" class="mt-1 block w-full" :value="old('phone', $user->phone)" required /><x-input-error class="mt-2" :messages="$errors->get('phone')" /></div>
+<div><x-input-label for="email" value="Электронная почта" /><x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required /><x-input-error class="mt-2" :messages="$errors->get('email')" /></div>
+<div class="flex gap-4 items-center"><x-primary-button>Сохранить изменения</x-primary-button>@if(session('status')==='profile-updated')<span class="text-sm text-green-700">Изменения сохранены</span>@endif</div>
+</form></section>
